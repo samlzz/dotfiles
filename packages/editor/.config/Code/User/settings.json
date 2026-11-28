@@ -110,9 +110,5 @@
     "redhat.telemetry.enabled": false,
     "[xml]": {
         "editor.defaultFormatter": "redhat.vscode-xml"
-    },
-    "workbench.editorAssociations": {
-        "*.copilotmd": "vscode.markdown.preview.editor",
-        "*.md": "vscode.markdown.editor"
     }
 }
