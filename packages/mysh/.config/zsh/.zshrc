@@ -98,20 +98,14 @@ done
 ### ─────────────────────────────────────────────────────────────
 ### nvm configuration
 ### ─────────────────────────────────────────────────────────────
-export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.config/nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-source /usr/share/nvm/init-nvm.sh
+export NVM_DIR="$XDG_CONFIG_HOME/nvm"
+[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 
 ### ─────────────────────────────────────────────────────────────
 ### Rust configuration
 ### ─────────────────────────────────────────────────────────────
 export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
-
-### ─────────────────────────────────────────────────────────────
-### Sui configuration
-### ─────────────────────────────────────────────────────────────
-export SUIUP_INSTALL_DIR="$XDG_DATA_HOME/suiup"
 
 ### ─────────────────────────────────────────────────────────────
 ### Pnpm home
@@ -128,8 +122,6 @@ typeset -U path PATH
 path+=(
   "$HOME/.local/bin"
   "$HOME/.local/share/pnpm"
-  "$HOME/.local/funcheck/host"
-  "$SUIUP_INSTALL_DIR"
   "$CARGO_HOME/bin"
   "$HOME/.dotnet/tools"
 )

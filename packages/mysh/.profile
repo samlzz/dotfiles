@@ -47,3 +47,17 @@ elif command -v vim &> /dev/null; then
 else
   export EDITOR=nano
 fi
+
+### ─────────────────────────────────────────────────────────────
+### Bash login shell
+### ─────────────────────────────────────────────────────────────
+
+# Add user's private bin to PATH if it exists
+if [ -d "$HOME/.local/bin" ]; then
+  PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Login bash does not read ~/.bashrc on its own
+if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
+fi

@@ -15,9 +15,6 @@ else
 	fi
 fi
 
-# Replace grep with rip grep
-alias grep='rg'
-
 alias cl='clear'
 
 if command -v 'valgrind' &> /dev/null; then
