@@ -1,6 +1,7 @@
-[[ ! "$XDG_DATA_HOME/zsh" ]] && mkdir "$XDG_DATA_HOME/zsh"
-[[ ! "$XDG_STATE_HOME/zsh" ]] && mkdir "$XDG_STATE_HOME/zsh"
-[[ ! "$XDG_CACHE_HOME/zsh" ]] && mkdir "$XDG_CACHE_HOME/zsh"
+for d in "$XDG_DATA_HOME/zsh" "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"; do
+  [[ -d "$d" ]] || mkdir -p "$d"
+done
+unset d
 
 ### ─────────────────────────────────────────────────────────────
 ### Plugins
@@ -36,15 +37,13 @@ HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=100000
 SAVEHIST=100000
 
-setopt appendhistory
+# share_history already appends incrementally, do not combine it with
+# append_history / inc_append_history*
 setopt sharehistory
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
 setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
-
-setopt INC_APPEND_HISTORY_TIME
 setopt HIST_REDUCE_BLANKS
 setopt HIST_VERIFY
 
@@ -124,7 +123,7 @@ typeset -U path PATH
 
 path+=(
   "$HOME/.local/bin"
-  "$HOME/.local/share/pnpm"
+  "$PNPM_HOME"
   "$CARGO_HOME/bin"
   "$HOME/.dotnet/tools"
 )
