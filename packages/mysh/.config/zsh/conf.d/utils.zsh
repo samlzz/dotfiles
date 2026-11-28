@@ -2,7 +2,7 @@
 manproto() {
 	if [ -z "$1" ]; then
 		echo "Error: No function name provided."
-		exit 1
+		return 1
 	fi
 	local result section
 	result=$(man "$1" | grep "$1(" -A 1 | head -5)
@@ -19,7 +19,7 @@ wlf-copy() {
 		echo "Error: wl-copy command not found."
 		return 1
 	fi
-	cat $@ | wl-copy
+	cat "$@" | wl-copy
 }
 
 wlf-paste() {
@@ -27,7 +27,7 @@ wlf-paste() {
 		echo "Error: wl-paste command not found."
 		return 1
 	fi
-	wl-paste | cat >$1
+	wl-paste >"$1"
 }
 
 cpbak() {
