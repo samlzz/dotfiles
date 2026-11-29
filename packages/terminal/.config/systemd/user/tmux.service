@@ -1,0 +1,16 @@
+# tmux server as a user service, started by Hyprland (tmux-boot.sh).
+# tmux puts each pane in a scope that is PartOf= and ordered Before= the unit
+# the server runs in, so stopping this service (logout, reboot) runs the save
+# below while every pane is still alive.
+
+[Unit]
+Description=tmux server (sessions restored by continuum)
+Documentation=man:tmux(1)
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/tmux start-server
+# resurrect's save.sh has no "server running" check
+ExecStop=/bin/sh -c 'tmux info >/dev/null 2>&1 && %h/.config/tmux/plugins/tmux-resurrect/scripts/save.sh quiet || true'
+ExecStop=-/usr/bin/tmux kill-server
+KillMode=control-group

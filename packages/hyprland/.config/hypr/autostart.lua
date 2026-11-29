@@ -27,7 +27,3 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd(P.tmux_script)
 end)
-
-hl.on("hyprland.shutdown", function()
-    hl.exec_cmd(P.tmux_save)
-end)

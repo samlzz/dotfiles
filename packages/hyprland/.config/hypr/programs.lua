@@ -31,6 +31,5 @@ P.low_battery = "systemctl --user enable --now low_battery.timer"
 P.idle = home .. "/.config/hypr/scripts/start_hypridle_service.sh"
 
 P.tmux_script = home .. "/.config/hypr/scripts/tmux-boot.sh"
-P.tmux_save = home .. "/.config/tmux/plugins/tmux-resurrect/scripts/save.sh"
 
 return P
