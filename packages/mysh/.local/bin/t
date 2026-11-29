@@ -94,7 +94,7 @@ get_sessions_by_mru() {
 	fi
 	tmux list-sessions \
 		-f "#{!=:#{session_id},$CURRENT_SID}" \
-		-F '#{session_last_attached} #{session_name}' \
+		-F '#{?session_last_attached,#{session_last_attached},0} #{session_name}' \
 		| sort --numeric-sort --reverse | awk '{print $2}; END {print "———"}'
 }
 
