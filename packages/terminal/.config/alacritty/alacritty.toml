@@ -8,7 +8,7 @@ TERM = "xterm-256color"
 decorations = "ButtonLess"
 dynamic_padding = false
 opacity = 0.95
-dimensions = { columns = 88, lines = 22}
+dimensions = { columns = 88, lines = 18}
 dynamic_title = true
 
 [window.padding]
@@ -20,7 +20,7 @@ history = 100000
 multiplier = 5
 
 [font]
-size = 12.0
+size = 14.0
 [font.normal]
 family="MesloLGSDZ NerdFont"
 
