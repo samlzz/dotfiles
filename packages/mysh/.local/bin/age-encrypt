@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Encrypt FILE with age, then check that FILE.age decrypts back to FILE.
+# Usage: age-encrypt.sh [-r KEY | -R KEYS_FILE] [-i IDENTITY] FILE
+set -euo pipefail
+
+usage="usage: $0 [-r KEY | -R KEYS_FILE] [-i IDENTITY] FILE"
+recipient=() identity=""
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+	cat <<-EOF
+	$usage
+
+	Encrypt FILE to FILE.age and save its checksum to FILE.sha256.
+	Then decrypt FILE.age in memory and tell if it matches FILE.
+
+	  -r KEY        age public key (age1...)
+	  -R KEYS_FILE  file with one public key per line
+	                (no -r/-R: offers to create a new key pair)
+	  -i IDENTITY   private key for the check, e.g. -i <(wl-paste)
+	                (no -i: asked hidden; empty or Ctrl-D skips the check)
+	  -h, --help    show this help
+	EOF
+	exit 0
+fi
+
+while getopts 'r:R:i:' opt; do
+	case $opt in
+		r) recipient=(-r "$OPTARG") ;;
+		R) recipient=(-R "$OPTARG") ;;
+		i) identity=$OPTARG ;;
+		*) echo "$usage" >&2; exit 1 ;;
+	esac
+done
+shift $((OPTIND - 1))
+file=${1:?$usage}
+
+# No key given: offer to create one
+if [[ ${#recipient[@]} -eq 0 ]]; then
+	read -rp "No key given. Create a new one? [y/N] " answer
+	[[ $answer == [yY] ]] || exit 1
+	read -rp "Save the identity to: " identity
+	(umask 077; age-keygen -o "$identity")
+	recipient=(-r "$(age-keygen -y "$identity")")
+fi
+
+sha256sum "$file" > "$file.sha256"
+age "${recipient[@]}" -o "$file.age" "$file"
+echo "Written: $file.age, $file.sha256"
+
+# Check: decrypt in memory and compare checksums (empty identity = skip)
+if [[ -n $identity ]]; then
+	key=$(<"$identity")
+else
+	read -rsp "Identity to check (hidden, empty to skip): " key || true; echo
+fi
+[[ -n ${key:-} ]] || { echo "Check skipped"; exit 0; }
+
+decrypted=$(age -d -i <(echo "$key") "$file.age" | sha256sum | cut -d' ' -f1)
+if [[ $decrypted == "$(cut -d' ' -f1 "$file.sha256")" ]]; then
+	echo "OK: $file.age matches $file"
+else
+	echo "DIFFERS: $file.age does not match $file" >&2
+	exit 1
+fi
